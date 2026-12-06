@@ -14,8 +14,8 @@ const toc = [
 
 <PillarLayout
   slug="base"
-  title="开源项目二次开发还是从零写：怎么给产品选底子（第 2 步）"
-  description="商城、博客、后台这类成熟业务优先找小而美的开源项目改；逻辑独特的小工具让 AI 从零写并锁死极简技术栈。二开记住三不：不改核心源码、不用冷门框架、不贪大而全，跑不起来超过 2 小时就换。"
+  title="开源项目二次开发（二开）还是从零写：第 2 步选底子"
+  description="商城、博客、后台这类成熟业务优先找轻量开源项目做二次开发（二开）；逻辑独特的小工具让 AI 从零写并锁死极简技术栈。二开记住三不：不改核心源码、不用冷门框架、不贪大而全，跑不通超过 2 小时就换。"
   toc={toc}
 >
       <!-- 顶部 Hero 卡片 -->
@@ -44,7 +44,7 @@ const toc = [
             <span>先说结论</span>
           </div>
           <p class="hci-text">
-            <strong>业务逻辑极度个性、核心流程不超过 3 步的创新小工具，坚决让 AI 从零写，锁死极简技术栈；涉及成熟重型业务（如带微信支付与分销的多商户电商、复杂论坛社区），坚决选活跃开源项目二次开发。</strong>二开必须牢记「三不原则」：不改核心源码、不用冷门小众框架、不贪图大而全的全套功能。
+            <strong>业务逻辑极度个性、核心流程不超过 3 步的创新小工具，坚决让 AI 从零写，锁死极简技术栈；涉及成熟重型业务（如带微信支付与分销的多商户电商、复杂论坛社区），坚决选活跃开源项目做二次开发（简称“二开”）。</strong>开源二开必须牢记「三不原则」：不改核心源码、不用冷门小众框架、不贪图大而全的全套功能。
           </p>
         </div>
 
@@ -138,6 +138,12 @@ const toc = [
   <li>如果拉下代码后，在 AI 的帮助下折腾报错超过 <strong>2 小时</strong> 依然跑不通本地界面，<strong>立刻放弃换下一个项目</strong>，绝对不要死磕！</li>
 </ul></li>
 </ol>
+<div style="overflow-x:auto;margin:18px 0;"><table style="width:100%;border-collapse:collapse;font-size:13.5px;background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;">
+  <tr style="font-weight:750;color:#0f172a;"><th style="padding:11px 16px;text-align:left;border:1px solid #e2e8f0;background:#f8fafc;">二开阶段</th><th style="padding:11px 16px;text-align:left;border:1px solid #e2e8f0;background:#f8fafc;">交给 AI 做什么</th><th style="padding:11px 16px;text-align:left;border:1px solid #e2e8f0;background:#f8fafc;">必须你本人拍板什么</th></tr>
+  <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:10px 16px;color:#334155;border:1px solid #e2e8f0;"><strong>筛候选仓库</strong></td><td style="padding:10px 16px;color:#334155;border:1px solid #e2e8f0;">对比 2～3 个候选开源仓库的协议（MIT / Apache-2.0 优先）、依赖数量与目录复杂度</td><td style="padding:10px 16px;color:#334155;border:1px solid #e2e8f0;">核对商用开源协议是否合规、最近半年是否有维护记录</td></tr>
+  <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:10px 16px;color:#334155;border:1px solid #e2e8f0;"><strong>本地跑通基线</strong></td><td style="padding:10px 16px;color:#334155;border:1px solid #e2e8f0;">按 Quick Start 启动原版界面，解释报错原因（先不改任何业务功能）</td><td style="padding:10px 16px;color:#334155;border:1px solid #e2e8f0;">计时验收：超过 2 小时仍打不开原版首页，果断止损换仓库</td></tr>
+  <tr><td style="padding:10px 16px;color:#334155;border:1px solid #e2e8f0;"><strong>定制你的业务</strong></td><td style="padding:10px 16px;color:#334155;border:1px solid #e2e8f0;">在配置、文案、主题或扩展模块层增改你的需求，不动底层核心目录</td><td style="padding:10px 16px;color:#334155;border:1px solid #e2e8f0;">每改完一处亲自点通主流程，防止一次改太多把原项目改崩</td></tr>
+</table></div>
         </div>
       </section>
       <!-- Section 3 -->
