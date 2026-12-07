@@ -42,12 +42,22 @@ export function factCheck(id) {
   const text=readFileSync(file,'utf8'), scope=articleScope(text);
   if(scope.length)return {ok:false,issues:scope.map(problem=>({severity:'high',quote:'',problem}))};
   const contentHash=createHash('sha256').update(text).digest('hex');
-  const r = runAI(prompt(file), {readOnly:true,timeout:20 * 60 * 1000});
+  const r = runAI(prompt(file), {readOnly:true,role:'reviewer',timeout:20 * 60 * 1000});
   const raw = ((r.stdout || '') + (r.stderr || '')).trim();
   writeFileSync(`${DATA}/factcheck-${id}.log`, raw + '\n');
-  if(r.status !== 0 || r.error)return {ok:false,invalid:true,issues:[{severity:'high',quote:'',problem:'Codex 核查执行失败：'+raw.slice(-200)}]};
+  if(r.status !== 0 || r.error)return {ok:false,invalid:true,issues:[{severity:'high',quote:'',problem:'Carbon 核查执行失败：'+raw.slice(-200)}]};
   let data = null;
-  try { data = JSON.parse(raw.match(/\{[\s\S]*\}/)?.[0] ?? ''); } catch {}
+  const blocks = [...raw.matchAll(/```(?:json)?\s*([\s\S]*?)```/gi)].map((m) => m[1]);
+  for (let i = blocks.length - 1; i >= 0 && !data; i--) {
+    try { const v = JSON.parse(blocks[i]); if (v && typeof v.pass === 'boolean' && Array.isArray(v.issues)) data = v; } catch {}
+  }
+  if (!data) {
+    for (let end = raw.lastIndexOf('}'); end >= 0 && !data; end = raw.lastIndexOf('}', end - 1)) {
+      for (let start = raw.lastIndexOf('{', end); start >= 0; start = raw.lastIndexOf('{', start - 1)) {
+        try { const v = JSON.parse(raw.slice(start, end + 1)); if (v && typeof v.pass === 'boolean' && Array.isArray(v.issues)) { data = v; break; } } catch {}
+      }
+    }
+  }
   if (!data || typeof data.pass !== 'boolean' || !Array.isArray(data.issues) || data.issues.some(i => !i || !['high','low'].includes(i.severity) || typeof i.problem !== 'string')) return { ok: false, issues: [{ severity: 'high', quote: '', problem: `事实核查没有给出有效结果：${raw.split('\n').pop()?.slice(0, 120) ?? ''}` }], invalid: true };
   const issues = Array.isArray(data.issues) ? data.issues : [];
   return { scopeVersion:SCOPE_VERSION, contentHash, ok: data.pass === true && !issues.some((i) => i.severity === 'high'), issues };

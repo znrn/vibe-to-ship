@@ -51,7 +51,7 @@ ${a.raw}
 
 for (const a of targets) {
   console.log(`分发稿：${a.fm.title}…`);
-  const r = runAI(prompt(a), {readOnly:true,timeout:15 * 60 * 1000});
+  const r = runAI(prompt(a), {readOnly:true,role:'writer',timeout:15 * 60 * 1000});
   if(r.status!==0||r.error){console.error('Codex分发稿失败',r.stderr);process.exitCode=1;continue;}
   const out = (r.stdout || '').trim();
   const json = out.match(/```json\s*([\s\S]*?)```/)?.[1] ?? out.match(/\{[\s\S]*\}/)?.[0];
